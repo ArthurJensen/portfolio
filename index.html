@@ -2,11 +2,11 @@
 <html lang="en-CA">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Arthur Jensen — Front-end developer & motion designer</title>
-<meta name="description" content="University of Victoria student Arthur Jensen builds web interfaces and makes 3D product films. Seeking a Summer 2027 internship. Explore the projects, code and films.">
-<meta property="og:title" content="Arthur Jensen — Development & Motion"><meta property="og:image" content="bus.webp">
+<title>Arthur Jensen — Summer 2027 Tech Internship</title>
+<meta name="description" content="University of Victoria student seeking a Summer 2027 tech internship. Explore my software, data visualization, browser extension and design projects.">
+<meta property="og:title" content="Arthur Jensen — Technology Portfolio"><meta property="og:image" content="bus.webp">
 <link rel="icon" href="mark.svg"><link rel="preload" href="bold.ttf" as="font" crossorigin><link rel="stylesheet" href="leaflet.css"><link rel="stylesheet" href="style.css">
-<meta name="theme-color" content="#101115"><script src="theme.js"></script><link rel="stylesheet" href="theme.css"></head>
+<meta name="theme-color" content="#101115"><script src="theme.js"></script><link rel="stylesheet" href="theme.css"><link rel="stylesheet" href="projects.css"></head>
 <body id="top">
 <svg style="position:absolute;width:0;height:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12H21M13 4L21 12L13 20"/></symbol>
@@ -22,29 +22,30 @@
 <main id="home">
 <section class="intro">
 <h1>Arthur <span>Jensen<svg viewBox="0 0 440 44" preserveAspectRatio="none" aria-hidden="true"><path d="M3 36Q151 -5 422 10Q444 14 432 19Q175 12 9 43Q0 44 3 36" fill="currentColor" stroke="none"/></svg></span></h1>
-<div><p>Front-end developer &amp; motion designer</p><p class="school">University of Victoria · Victoria, BC</p><a class="status" href="#contact"><i></i>Seeking a Summer 2027 internship</a></div>
+<div><p>I build software, explore data and tinker with Linux.</p><p class="school">University of Victoria · Victoria, BC</p><a class="status" href="#contact"><i></i>Seeking a Summer 2027 tech internship</a></div>
 </section>
 <section id="featured" aria-label="Featured projects" aria-roledescription="carousel">
-<div class="art"></div>
-<div class="flag"><img src="mark.svg" width="15" alt="">Featured work</div>
+<div class="art"></div><div class="switcher" role="group" aria-label="Choose a featured project"></div>
+<div class="flag"><img src="mark.svg" width="15" alt="">Interactive project</div>
 <div id="slide" aria-live="polite"></div>
 <div class="arrows"><span id="count"></span><button aria-label="Previous featured project"><svg class="back"><use href="#arrow"/></svg></button><button aria-label="Next featured project"><svg><use href="#arrow"/></svg></button></div>
 </section>
 <section id="work">
-<div class="bar"><h2>Selected work<sup>08</sup></h2>
-<div id="filters" role="group" aria-label="Project categories"><button>All</button><button>Development</button><button>Motion</button><button>Branding</button></div></div>
-<div id="list"></div><noscript>View <a href="https://github.com/ArthurJensen">Arthur’s code</a> or <a href="https://vimeo.com/user252680094">watch the films</a>.</noscript></section>
+<div class="bar"><h2>All projects<sup>08</sup></h2>
+<div id="filters" role="group" aria-label="Project categories"><button>All</button><button>Software</button><button>Motion</button><button>Branding</button></div></div>
+<div class="searchbar"><label for="query"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></label><input type="search" id="query" aria-label="Search projects or skills" placeholder="Find a project or skill"><div id="keywords"><button>Python</button><button>JavaScript</button><button>Data</button><button>Blender</button></div><button id="reset" hidden>Clear ×</button></div><div id="list"></div><noscript>View <a href="https://github.com/ArthurJensen">Arthur’s code</a> or <a href="https://vimeo.com/user252680094">watch the films</a>.</noscript></section>
 <section id="about">
 <div><h2>About me</h2><p class="location">Victoria, British Columbia</p></div>
-<div><h3>I build interfaces and make product films.</h3>
-<p>I’m a University of Victoria student looking for a Summer 2027 internship. I like working out what someone needs to see first.</p>
-<p>When I built my bus tracker, I wanted riders to know whether a departure time came from the schedule or a live update. In my phone films, I used light and camera movement to draw attention to the edges of the device.</p>
-<dl><dt>Web</dt><dd>JavaScript, HTML, CSS, Python, Flask, Leaflet</dd><dt>Design</dt><dd>Blender, After Effects, Premiere Pro, Illustrator</dd></dl>
+<div><h3>I like figuring out how things work, from a bus feed to my Linux desktop.</h3>
+<p>I’m a University of Victoria student studying programming, mathematics and economics. For Summer 2027, I’m interested in software development, data analysis, IT and systems work.</p>
+<p>I built a bus tracker to answer a question I had as a rider. Is that departure time a live prediction or just the timetable? Solving it meant connecting a Python server to transit feeds, matching updates to stops and making the difference clear on a map.</p>
+<p>Outside of class, I configure my Debian desktop around keyboard shortcuts in Sway. I also make 3D product films and study how light and timing guide attention.</p>
+<dl><dt>Software</dt><dd>Python, JavaScript, Flask, HTML, CSS</dd><dt>Data</dt><dd>CSV, JSON, GTFS Realtime, Leaflet</dd><dt>Systems</dt><dd>Debian Linux, Sway, Git, GitHub</dd><dt>Design</dt><dd>Blender, After Effects, Illustrator, Premiere Pro</dd></dl>
 <a class="pill outline" href="Arthur-Jensen.pdf" download>Download résumé <svg><use href="#download"/></svg></a></div>
 </section>
 </main>
 <main id="detail" hidden></main>
-<footer id="contact"><img src="mark.svg" alt="" width="52"><h2>Get in touch</h2><p class="invite">I’m looking for a Summer 2027 internship in front-end development or motion design.</p>
+<footer id="contact"><img src="mark.svg" alt="" width="52"><h2>Get in touch</h2><p class="invite">Hiring a tech intern for Summer 2027? I’d love to hear what your team is working on.</p>
 <div class="email"><a href="mailto:arthurwilliamjensen@gmail.com?subject=Summer%202027%20internship">arthurwilliamjensen@gmail.com</a><button id="copy" aria-label="Copy email address"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V3H3V16H5"/></svg></button></div><small id="message" role="status"></small>
 <div class="end"><span>© 2026 Arthur Jensen</span><a href="https://github.com/ArthurJensen">GitHub <svg><use href="#out"/></svg></a><a href="https://vimeo.com/user252680094">Vimeo <svg><use href="#out"/></svg></a><a href="#top">Back to top ↑</a></div></footer>
 <dialog aria-label="Project video"><div><strong></strong><button aria-label="Close video">×</button></div><div id="player"></div></dialog>

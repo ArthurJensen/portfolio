@@ -19,21 +19,12 @@ const params=new URLSearchParams(location.search);
 const focusMode=['motion','development'].includes(params.get('focus'))?params.get('focus'):'';
 const suffix=focusMode?'?focus='+focusMode:'';
 const motion=focusMode==='motion';
-const order=motion?[1,5,3,7,6,0,2,4]:focusMode?[0,2,4,1,5,3,6,7]:[0,1,2,5,3,4,6,7];
+const order=motion?[1,5,3,7,6,0,2,4]:[0,2,4,1,5,3,6,7];
 const nextOf=i=>order[(order.indexOf(i)+1)%order.length];
 const dest=i=>(suffix?suffix+'&':'?')+'work='+paths[i];
-if(focusMode){
- const title=motion?'Motion designer & 3D artist':'Front-end developer';
- document.title='Arthur Jensen — '+title+' · Summer 2027';
- $('.intro p').textContent=title;
- $('.logo').href='index.html'+suffix;
- $('.invite').textContent='I’m looking for a Summer 2027 internship in '+(motion?'motion design and 3D animation.':'front-end development.');
- $('#about h3').textContent=motion?'I turn still renders into short product films.':'I build web tools that make data easier to use.';
- $('#about h3+p+p').textContent=motion?'I started with a single phone model in Blender. Across three ads, I experimented with studio lighting, learned to edit individual renders in Premiere Pro and added motion graphics in After Effects.':'I built a transit map for Victoria riders with JavaScript, Leaflet and a Flask server. My inflation calculator explores a different question. How can a slider and a stack of banknotes make changes in purchasing power easier to understand?';
- document.querySelectorAll('a[href="Arthur-Jensen.pdf"]').forEach(a=>a.href='Arthur-Jensen-'+(motion?'Motion':'Development')+'.pdf');
-}
+$('.logo').href='index.html'+suffix;
 const watch=i=>'<button class="pill light" data-watch="'+i+'">'+icon('play')+(i===0||i===4?'Watch demo':'Watch film')+'</button>';
-let current=0,map;const sequence=motion?[1,0,2]:focusMode?[0,2,1]:[0,1,2];let page=0;
+let current=0,map;const sequence=motion?[1,0,2,4]:[0,2,4,1];let page=0;
 function transit(){
  const select=$('#route');
  select.add(new Option('All routes',''));
@@ -68,14 +59,59 @@ function transit(){
  map.once('unload',()=>observer.disconnect())
 }
 
+const $$=q=>Array.from(document.querySelectorAll(q));
+const labels=['Transit map','3D film','Inflation','','Ad blocker'];
+$('.switcher').innerHTML=sequence.map((id,n)=>'<button data-page="'+n+'">'+labels[id]+'</button>').join('');
+$$('.switcher button').forEach((b,n)=>b.onclick=()=>{if(n!==page)feature(n)});
+$('.switcher').onkeydown=e=>{
+ if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
+ e.preventDefault();feature(page+(e.key==='ArrowRight'?1:-1));$$('.switcher button')[page].focus()
+};
+features[2]=`<div class="demo widget cash"><div class="widgetTitle"><span>Purchasing power</span><b>CAD</b></div><div class="numbers"><div>$100 in <span id="past"></span></div><strong id="worth"></strong><small>Estimated value in 2026</small></div><svg class="chart" viewBox="0 0 500 80" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="shade" x2="0" y2="1"><stop stop-color="#42ce97" stop-opacity=".44"/><stop offset="1" stop-color="#42ce97" stop-opacity="0"/></linearGradient></defs><path id="area" fill="url(#shade)" stroke="none"/><path id="curve" stroke="#42ce97" stroke-width="3"/><circle id="point" r="6" fill="#42ce97" stroke="white" stroke-width="2"/></svg><input id="year" type="range" min="1970" max="2026" value="1990" aria-label="Starting year"><div class="ends"><span>1970</span><span>Drag to change year</span><span>2026</span></div></div>`;
+function inflation(){
+ const years=[1970,1980,1990,2000,2010,2020,2026],prices=[37.4,82.3,144.1,184.2,231.2,284.5,345.8];
+ const data=Array.from({length:57},(_,k)=>{
+  const y=k+1970,j=Math.max(1,years.findIndex(n=>n>=y)),t=(y-years[j-1])/(years[j]-years[j-1]);
+  const value=34580/(prices[j-1]+t*(prices[j]-prices[j-1]));
+  return {value,x:8+k*484/56,y:72-(value-100)*.077}
+ });
+ const d='M'+data.map(a=>a.x+','+a.y).join(' L');
+ $('#curve').setAttribute('d',d);$('#area').setAttribute('d',d+' V80 H8Z');
+ const slider=$('#year');
+ slider.oninput=()=>{
+  const item=data[slider.value-1970];
+  $('#past').textContent=slider.value;
+  $('#worth').textContent='$'+item.value.toFixed(2);
+  $('#point').setAttribute('cx',item.x);$('#point').setAttribute('cy',item.y);
+  slider.setAttribute('aria-valuetext',slider.value+', estimated value '+$('#worth').textContent);
+ };slider.oninput()
+}
+features[4]=`<div class="demo widget extension"><div class="widgetTitle"><span>Request filter</span><button id="power" role="switch" aria-label="Ad blocking" aria-checked="true"><i></i></button></div><div id="requests"></div><div class="ends"><span>Simulated traffic</span><strong role="status" id="total"></strong></div></div>`;
+function extension(){
+ let on=true;
+ function paint(){
+  $('#power').setAttribute('aria-checked',on);
+  $('#requests').innerHTML=['example.org/index.html','ads.doubleclick.net','example.org/style.css','www.google-analytics.com'].map((url,n)=>{
+   const blocked=on&&n%2;
+   return '<div><span>'+url+'</span><b class="'+(blocked?'denied':'passed')+'">'+(blocked?'Blocked':'Allowed')+'</b></div>'
+  }).join('');
+  $('#total').textContent=(on?2:0)+' of 4 blocked'
+ }
+ $('#power').onclick=()=>{on=!on;paint()};paint()
+}
+
 function feature(idx){
- page=(idx+3)%3;current=sequence[page];
+ page=(idx+sequence.length)%sequence.length;current=sequence[page];
  const [key,name,,stack]=projects[current];
  $('#featured').className=key;
  if(map){map.remove();map=null}$('.art').innerHTML=features[current];if(current===0)transit();
- $('#slide').innerHTML='<h2>'+name+'</h2><div class="pitch">'+['Route filters and departures for Victoria riders.','A 33-second 3D product film.','Explore purchasing power in four currencies.'][current]+'</div><p>'+stack.split(' · ').slice(0,3).join(' <span>/</span> ')+'</p><div class="buttons">'+(current===2?'<a class="pill light" href="calculator.html">Try calculator '+icon('out')+'</a>':watch(current))+'<a class="read" href="'+dest(current)+'">Case study '+icon('arrow')+'</a></div>';
+ if(current===2)inflation();
+ if(current===4)extension();
+ $('.flag').lastChild.textContent=current===1?'Product film':current===4?'Interactive example':'Interactive project';
+ $$('.switcher button').forEach((el,n)=>el.setAttribute('aria-pressed',n===page));
+ $('#slide').innerHTML='<h2>'+name+'</h2><div class="pitch">'+['Explore 87 recorded bus positions across 34 routes.','A 33-second study in lighting and motion.','See how purchasing power changes over time.', '', 'Try the filtering logic with sample requests.'][current]+'</div><p>'+stack.split(' · ').slice(0,3).join(' <span>/</span> ')+'</p><div class="buttons">'+(current===2?'<a class="pill light" href="calculator.html">Try calculator '+icon('out')+'</a>':watch(current))+'<a class="read" href="'+dest(current)+'">Case study '+icon('arrow')+'</a></div>';
  if(current===2)$('#slide a').href='calculator.html'+suffix;
- $('#count').innerHTML='0'+(page+1)+' <span>/</span> 03';
+ $('#count').innerHTML='0'+(page+1)+' <span>/</span> 04';
 }
 $('.arrows button').onclick=()=>feature(page-1);
 $('.arrows button:last-child').onclick=()=>feature(page+1);
@@ -94,17 +130,33 @@ $('dialog button').onclick=()=>dialog.close();
 dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
 dialog.onclose=()=>$('#player').replaceChildren();
 const thumbs=['bus.webp','phone.svg','','brand.webp','','','a2.jpg','a1.jpg'];
-function index(category){
+const query=$('#query');
+let category=0;
+const tags=['Python Flask Leaflet JSON maps data API GTFS Realtime transit','3D rendering animation','data visualization HTML CSS','logo typography branding','browser networking APIs privacy Chrome','After Effects animation','3D motion animation','3D motion animation'];
+function index(filter){
+ category=filter;
+ const term=query.value.trim().toLowerCase();
+ $('#reset').hidden=!term&&!category;
+ $('#keywords').hidden=!!term;
+
  filters.forEach((b,i)=>b.setAttribute('aria-pressed',i===category));
  let count=0;
  $('#list').innerHTML=order.map(i=>{const [key,name,cat,stack]=projects[i];
  if(category&&category!==cat)return '';
+ const haystack=[name,stack,role[i],tags[i],projects[i][5]].join(' ').toLowerCase();
+ if(!term.split(/\s+/).every(word=>haystack.includes(word)))return '';
  count++;
  return '<a class="row" href="'+dest(i)+'"><div class="thumb '+key+'">'+(thumbs[i]?'<img alt="" src="'+thumbs[i]+'">':({calc:'$100',block:'×',logo:'Aa'})[key])+'</div><strong>'+name+'</strong><small>'+role[i]+'</small><small>'+stack.split(' · ').slice(0,2).join(', ')+'</small>'+icon('out')+'</a>'
  }).join('');
  $('sup').textContent='0'+count;
+ if(!count)$('#list').innerHTML='<p class="empty">No matches. Clear the filters or try a different skill.</p>';
+
 }
 filters.forEach((b,i)=>b.onclick=()=>index(i));
+ query.oninput=()=>index(category);
+ $$('#keywords button').forEach(b=>b.onclick=()=>{query.value=b.textContent;index(0);query.focus()});
+ $('#reset').onclick=()=>{query.value='';index(0);query.focus()};
+
 function detail(i){
  const [key,name,cat,stack,id,job,goal,brief,method,result,repo]=projects[i];
  document.title=name+' — Arthur Jensen';
@@ -131,6 +183,11 @@ function sample(){
  opts.forEach((b,i)=>b.onclick=()=>{opts.forEach(o=>o.setAttribute('aria-pressed',o===b));$('output').textContent=['9:00 AM · Scheduled','9:00 AM · On time','9:04 AM · Delayed 4 min','Removed from upcoming departures'][i]});opts[2].click()
 }
 const i=paths.indexOf(new URLSearchParams(location.search).get('work'));
-if(i>=0)detail(i);else{feature(0);index(0)}
+if(i>=0)detail(i);else{
+ feature(0);index(0);
+ const hero=$('#featured');
+ hero.onpointermove=e=>{if(e.pointerType!=='mouse')return;const rect=hero.getBoundingClientRect();hero.style.setProperty('--mx',(e.clientX-rect.left)+'px');hero.style.setProperty('--my',(e.clientY-rect.top)+'px')};
+ hero.onpointerleave=()=>hero.style.removeProperty('--mx');
+}
 if(focusMode)document.querySelectorAll('a[href="calculator.html"]').forEach(a=>a.href='calculator.html'+suffix);
 $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText($('.email a').textContent);$('#message').textContent='Email address copied'}catch{const r=document.createRange();r.selectNodeContents($('.email a'));getSelection().removeAllRanges();getSelection().addRange(r);$('#message').textContent='Address selected. Use Copy to save it.'}};
